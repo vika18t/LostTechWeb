@@ -1,0 +1,60 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Каталог";
+}
+
+<h1>Аренда оборудования</h1>
+<p class="text-muted">Выберите оборудование.</p>
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="alert alert-danger">@Model.Error</div>
+}
+@if (Model.Items.Count == 0)
+{
+    <p>Нет доступного оборудования.</p>
+}
+@* Далее добавим блок карточек *@
+@* Далее добавим блок карточек *@
+<div class="row">
+    @foreach (var item in Model.Items)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    @* Проверяем состояние оборудования *@
+                    @if (item.IsRented)
+                    {
+                        <span class="badge bg-danger">Занято</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Свободно</span>
+                    }
+                    <h5 class="mt-2">@item.Title</h5>
+                    <p>@item.Category</p>
+                    <p>@item.PricePerDay ₽ / день</p>
+ 
+                    @* Арендовать можно только свободное оборудование *@
+                    @if (!item.IsRented)
+                    {
+                        <a class="btn btn-primary w-100"
+                           asp-page="/Rent" asp-route-id="@item.Id">
+                            Арендовать
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary w-100" disabled>
+                            Недоступно
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+ 
+
+
+
